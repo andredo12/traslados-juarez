@@ -1,0 +1,256 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>PROFIT para traslados y cruces · Demo</title>
+<meta name="description" content="Mira cómo se lleva un traslado completo con PROFIT: viaje, gastos, operador, cobro y ganancia, en pesos y dólares.">
+<meta name="robots" content="noindex">
+<link rel="icon" type="image/svg+xml" href="../icono.svg">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light;--bg:#ffffff;--soft:#f4f6fb;--ink:#0a1630;--mute:#5b6478;--line:#e3e7f0;--blue:#1d4ed8;--blue2:#1740b0;--navy:#13306b;--green:#10b981;--red:#c4201c;--gold:#d4a843}
+*{box-sizing:border-box;min-width:0}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 "Plus Jakarta Sans",system-ui,sans-serif;-webkit-font-smoothing:antialiased;overflow-x:clip}
+h1,h2,h3{margin:0;line-height:1.12;letter-spacing:-.02em;text-wrap:balance}
+button{font:inherit;cursor:pointer;color:inherit}
+a{color:var(--blue)}
+.wrap{max-width:1180px;margin:0 auto;padding:0 max(5vw,18px)}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:50px;padding:0 24px;border-radius:12px;border:0;background:var(--blue);color:#fff;font-weight:700;text-decoration:none;transition:background .15s,transform .15s}
+.btn:hover{background:var(--blue2);transform:translateY(-1px)}
+.btn.ghost{background:#fff;color:var(--ink);box-shadow:inset 0 0 0 1.5px var(--line)}
+.btn.ghost:hover{box-shadow:inset 0 0 0 1.5px var(--ink)}
+:focus-visible{outline:3px solid #93b4ff;outline-offset:2px}
+.logo{width:34px;height:34px;border-radius:8px;flex:none}
+.pmark{display:inline-grid;place-items:center;width:34px;height:34px;border-radius:9px;background:var(--ink);color:#fff;font-weight:800;font-size:17px;flex:none;position:relative}
+.pmark::after{content:"";position:absolute;right:6px;top:6px;width:7px;height:7px;border-radius:50%;background:var(--green)}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+
+/* top */
+.top{border-bottom:1px solid var(--line)}
+.top .wrap{display:flex;align-items:center;justify-content:space-between;gap:14px;padding-top:14px;padding-bottom:14px}
+.brand{display:flex;align-items:center;gap:10px;font-weight:800;font-size:18px}
+.brand .x{color:var(--mute);font-weight:500}
+.top .btn{min-height:42px;padding:0 16px;font-size:14px}
+@media(max-width:560px){.top .btn{display:none}.brand{font-size:16px}}
+
+/* hero */
+.hero{padding:clamp(40px,6vw,80px) 0 clamp(28px,4vw,48px);background:linear-gradient(180deg,var(--soft),#fff)}
+.hero .wrap{display:grid;gap:18px;justify-items:start}
+.kicker{display:inline-flex;align-items:center;gap:8px;padding:6px 12px;border-radius:999px;background:#fff;box-shadow:inset 0 0 0 1px var(--line);font-size:13px;font-weight:700;color:var(--navy)}
+.kicker::before{content:"";width:8px;height:8px;border-radius:50%;background:var(--red)}
+.hero h1{font-size:clamp(36px,6vw,68px);font-weight:800;max-width:16ch}
+.hero h1 em{font-style:normal;color:var(--blue)}
+.hero p{margin:0;font-size:clamp(17px,1.7vw,20px);color:var(--mute);max-width:56ch}
+.hero .acts{display:flex;gap:10px;flex-wrap:wrap;margin-top:6px}
+.chips{display:flex;flex-wrap:wrap;gap:8px;margin-top:6px}
+.chips span{padding:6px 12px;border-radius:999px;background:#fff;box-shadow:inset 0 0 0 1px var(--line);font-size:14px;font-weight:600}
+
+/* tour */
+.tour{padding:clamp(36px,5vw,72px) 0}
+.tour .wrap{display:grid;grid-template-columns:minmax(0,1fr) 360px;gap:clamp(24px,4vw,56px);align-items:start}
+.tour h2{font-size:clamp(28px,3.6vw,40px);margin-bottom:8px}
+.tour .sub{color:var(--mute);margin:0 0 22px}
+.steps{display:grid;gap:8px;counter-reset:n}
+.step{display:grid;grid-template-columns:40px 1fr;gap:14px;align-items:start;text-align:left;width:100%;padding:14px 16px;border:0;border-radius:14px;background:#fff;box-shadow:inset 0 0 0 1px var(--line);transition:box-shadow .15s,background .15s}
+.step:hover{box-shadow:inset 0 0 0 1.5px #b8c4dc}
+.step .n{display:grid;place-items:center;width:40px;height:40px;border-radius:11px;background:var(--soft);color:var(--navy);font-weight:800}
+.step b{display:block;font-size:17px}
+.step span.t{display:block;color:var(--mute);font-size:15px;line-height:1.5}
+.step .more{display:none;margin-top:8px;color:var(--ink);font-size:15px}
+.step.on{background:#f3f7ff;box-shadow:inset 0 0 0 2px var(--blue)}
+.step.on .n{background:var(--blue);color:#fff}
+.step.on .more{display:block}
+.stage{position:sticky;top:20px;display:grid;justify-items:center;gap:14px}
+.ctrl{display:flex;gap:8px;align-items:center}
+.thead{display:block!important}.ctrl button{white-space:nowrap;min-height:44px;padding:0 16px;border-radius:12px;border:0;background:var(--soft);font-weight:700;font-size:14px}
+.ctrl button.play{background:var(--ink);color:#fff}
+.ctrl small{color:var(--mute);font-size:13px;min-width:52px;text-align:center}
+@media(max-width:900px){
+ .tour .wrap{grid-template-columns:1fr}
+ .stage{position:static;order:-1}
+ .phone{height:560px}
+ .steps{grid-auto-flow:column;grid-auto-columns:86%;overflow-x:auto;scroll-snap-type:x mandatory;padding-bottom:6px;scrollbar-width:none}
+ .steps::-webkit-scrollbar{display:none}
+ .step{scroll-snap-align:start}
+ .step .more{display:block}
+}
+
+/* phone */
+.phone{width:320px;max-width:100%;height:640px;border-radius:44px;background:#0b1222;padding:12px;box-shadow:0 30px 60px -20px #0a163055,0 0 0 1px #1f2a44}
+.screen{position:relative;height:100%;border-radius:34px;background:#f6f7fb;overflow:hidden;display:flex;flex-direction:column}
+.notch{position:absolute;top:8px;left:50%;transform:translateX(-50%);width:96px;height:24px;border-radius:14px;background:#0b1222;z-index:5}
+.bar{display:flex;justify-content:space-between;padding:12px 24px 0;font-size:12px;font-weight:700;color:var(--ink)}
+.apph{display:flex;align-items:center;gap:8px;padding:16px 16px 10px;border-bottom:1px solid var(--line);background:#fff}
+.apph .pmark{width:26px;height:26px;font-size:13px;border-radius:7px}.apph .pmark::after{width:5px;height:5px;right:4px;top:4px}
+.apph b{font-size:15px}
+.apph small{margin-left:auto;font-size:11px;font-weight:700;color:var(--mute);background:var(--soft);padding:3px 8px;border-radius:999px}
+.sc{flex:1;overflow-y:auto;padding:14px;display:flex;flex-direction:column;gap:10px;animation:in .35s both}
+@keyframes in{from{opacity:0;transform:translateY(8px)}}
+.sc h4{margin:0 0 2px;font-size:16px}
+.card{background:#fff;border-radius:14px;padding:12px;box-shadow:0 1px 0 var(--line),inset 0 0 0 1px var(--line)}
+.row{display:flex;justify-content:space-between;align-items:center;gap:8px;font-size:14px}
+.row+.row{margin-top:6px}
+.mute{color:var(--mute);font-size:12.5px}
+.pill{display:inline-block;font-size:11px;font-weight:700;padding:3px 8px;border-radius:999px;background:var(--soft);color:var(--navy)}
+.pill.g{background:#dcfce7;color:#166534}.pill.r{background:#fde2e2;color:#9b1c1c}.pill.b{background:#dbeafe;color:#1e40af}.pill.y{background:#fef3c7;color:#92400e}
+.big{font-size:26px;font-weight:800;letter-spacing:-.02em}
+.money{color:#059669;font-weight:800}
+.abtn{display:flex;align-items:center;justify-content:center;min-height:44px;border-radius:12px;border:0;background:var(--blue);color:#fff;font-weight:700;font-size:15px;width:100%}
+.abtn.gr{background:var(--green)}
+.toast{position:absolute;left:12px;right:12px;top:44px;z-index:4;background:#fff;border-radius:16px;padding:10px 12px;box-shadow:0 12px 30px -10px #0a163055,inset 0 0 0 1px var(--line);display:flex;gap:10px;align-items:center;font-size:13px;animation:drop .5s .3s both}
+@keyframes drop{from{opacity:0;transform:translateY(-14px)}}
+.toast .pmark{width:30px;height:30px;font-size:14px}
+.menu{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.menu button{border:0;background:#fff;border-radius:12px;padding:10px;text-align:left;box-shadow:inset 0 0 0 1px var(--line);font-size:13px;font-weight:700}
+.menu button span{display:block;font-weight:600;color:var(--mute);font-size:12px}
+.menu button:active{background:#eef3ff}
+.k{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.tk{background:#fff;border-radius:12px;padding:10px;box-shadow:inset 0 0 0 1px var(--line);font-size:13px}
+.tk.hot{box-shadow:inset 0 0 0 2px #f59e0b}
+.tk b{display:block;font-size:14px}
+.meter{height:8px;border-radius:99px;background:var(--soft);overflow:hidden;margin-top:6px}
+.meter i{display:block;height:100%;border-radius:99px;background:var(--green)}
+.wa{background:#e9e1d6;flex:1;padding:14px;display:flex;flex-direction:column;gap:8px}
+.bub{max-width:86%;background:#fff;border-radius:12px;padding:10px 12px;font-size:13px;box-shadow:0 1px 0 #0001}
+.bub.me{align-self:flex-end;background:#d9fdd3}
+.chat{display:flex;flex-direction:column;gap:8px}
+.lock{flex:1;background:linear-gradient(160deg,#13306b,#0a1630);color:#fff;padding:40px 14px 14px;display:flex;flex-direction:column;gap:10px}
+.lock .time{text-align:center;font-size:56px;font-weight:300;letter-spacing:-.03em;line-height:1}
+.lock .date{text-align:center;font-size:14px;opacity:.8;margin-bottom:10px}
+.ln{background:#ffffff22;backdrop-filter:blur(8px);border-radius:16px;padding:10px 12px;font-size:13px;display:flex;gap:10px;align-items:flex-start;animation:drop .5s both}
+.ln:nth-child(4){animation-delay:.4s}.ln:nth-child(5){animation-delay:.8s}
+.ln .pmark{width:28px;height:28px;font-size:13px;background:#fff;color:var(--ink)}
+.bars{display:flex;align-items:flex-end;gap:6px;height:90px;margin-top:8px}
+.bars i{flex:1;background:#c7d6fb;border-radius:6px 6px 2px 2px}
+.bars i.top{background:var(--blue)}
+.typing::after{content:"▍";animation:blink 1s steps(1) infinite}
+@keyframes blink{50%{opacity:0}}
+.sample{font-size:12px;color:var(--mute);text-align:center;margin:0}
+
+/* gains */
+.gains{background:var(--ink);color:#fff;padding:clamp(48px,6vw,88px) 0}
+.gains h2{font-size:clamp(28px,3.6vw,42px);margin-bottom:28px;max-width:20ch}
+.gg{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:14px}
+.gn{background:#ffffff0d;border-radius:18px;padding:22px;box-shadow:inset 0 0 0 1px #ffffff1a}
+.gn svg{width:34px;height:34px;margin-bottom:12px}
+.gn b{display:block;font-size:18px;margin-bottom:4px}
+.gn span{color:#ffffffb3;font-size:15px}
+@media(max-width:900px){.gg{grid-template-columns:1fr 1fr}}
+@media(max-width:520px){.gg{grid-template-columns:1fr}}
+
+/* start */
+.start{padding:clamp(48px,6vw,88px) 0}
+.start h2{font-size:clamp(28px,3.6vw,42px);margin-bottom:8px}
+.start .sub{color:var(--mute);margin:0 0 26px}
+.ss{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px;margin-bottom:28px}
+.s3{border-radius:18px;padding:22px;background:var(--soft)}
+.s3 i{display:grid;place-items:center;width:38px;height:38px;border-radius:50%;background:var(--blue);color:#fff;font-style:normal;font-weight:800;margin-bottom:12px}
+.s3 b{display:block;font-size:18px;margin-bottom:4px}
+.s3 span{color:var(--mute);font-size:15px}
+@media(max-width:780px){.ss{grid-template-columns:1fr}}
+.cta{display:flex;gap:10px;flex-wrap:wrap}
+.foot{border-top:1px solid var(--line);padding:22px 0;color:var(--mute);font-size:14px}
+.foot .wrap{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap}
+</style>
+</head>
+<body>
+
+<header class="top"><div class="wrap">
+  <div class="brand"><span class="pmark">P</span>PROFIT <span class="x">×</span> <img class="logo" src="../icono.svg" alt=""><span>Traslados</span></div>
+  <a class="btn" href="https://profitmex.vercel.app/demo/transporte" target="_blank" rel="noopener">Probar la app</a>
+</div></header>
+
+<section class="hero"><div class="wrap">
+  <span class="kicker">Demo para traslados y cruces</span>
+  <h1>Cada traslado y cruce <em>en tu celular</em></h1>
+  <p>Viajes, diésel, casetas, aduana, operadores y lo que te queda libre, en pesos y en dólares. Mira cómo se lleva un viaje completo, paso por paso.</p>
+  <div class="acts"><a class="btn" href="#recorrido">Ver cómo funciona</a><a class="btn ghost" href="https://profitmex.vercel.app/demo/transporte" target="_blank" rel="noopener">Probar la app gratis</a></div>
+  <div class="chips"><span>Pesos y dólares</span><span>México, EUA y cruces</span><span>Funciona en celular y compu</span></div>
+</div></section>
+
+<section class="tour" id="recorrido"><div class="wrap thead"><h2>Un viaje de Denver a Chihuahua con PROFIT</h2>
+    <p class="sub">Toca cada paso y mira el celular. Los nombres y números son de ejemplo.</p></div><div class="wrap">
+  <div>
+    <div class="steps" id="steps"></div>
+  </div>
+  <div class="stage">
+    <div class="phone"><div class="screen" id="screen"></div></div>
+    <div class="ctrl"><button id="prev" aria-label="Paso anterior">←</button><small id="count">1 / 8</small><button id="next" aria-label="Siguiente paso">Siguiente →</button><button class="play" id="play">▶ Automático</button></div>
+  </div>
+</div></section>
+
+<section class="gains"><div class="wrap">
+  <h2>Lo que ganas con PROFIT</h2>
+  <div class="gg">
+    <div class="gn"><svg viewBox="0 0 24 24" fill="none" stroke="#10b981" stroke-width="2" stroke-linecap="round"><path d="M3 17l6-6 4 4 8-8"/><path d="M15 7h6v6"/></svg><b>Sabes qué viaje deja</b><span>Lo que cobraste menos lo que gastaste, viaje por viaje y por milla.</span></div>
+    <div class="gn"><svg viewBox="0 0 24 24" fill="none" stroke="#38bdf8" stroke-width="2" stroke-linecap="round"><path d="M7 4v16M4 17l3 3 3-3M17 20V4M14 7l3-3 3 3"/></svg><b>Pesos y dólares juntos</b><span>Cada viaje guarda su tipo de cambio y PROFIT junta todo en tu moneda.</span></div>
+    <div class="gn"><svg viewBox="0 0 24 24" fill="none" stroke="#d4a843" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="8"/><path d="M12 8v4l3 2"/></svg><b>Sabes quién te debe</b><span>Ves qué viajes faltan por cobrar y cuáles ya se vencieron.</span></div>
+    <div class="gn"><svg viewBox="0 0 24 24" fill="none" stroke="#f87171" stroke-width="2" stroke-linecap="round"><path d="M12 3l8 3v6c0 5-3.5 8-8 9-4.5-1-8-4-8-9V6z"/><path d="M8.5 12l2.5 2.5 4.5-5"/></svg><b>Sin sorpresas en el camino</b><span>Te avisa cuando un seguro o un servicio del camión está por vencer.</span></div>
+  </div>
+</div></section>
+
+<section class="start"><div class="wrap">
+  <h2>¿Cómo empezamos?</h2>
+  <p class="sub">En tres pasos, y te ayudamos en todos.</p>
+  <div class="ss">
+    <div class="s3"><i>1</i><b>Creamos tu cuenta</b><span>Escogemos el modo Transporte y tu moneda.</span></div>
+    <div class="s3"><i>2</i><b>Damos de alta lo tuyo</b><span>Tus unidades, tus operadores y cómo le pagas a cada uno.</span></div>
+    <div class="s3"><i>3</i><b>Registras tu primer viaje</b><span>Anotas lo que cobras y lo que gastas, y ves lo que te queda.</span></div>
+  </div>
+  <div class="cta"><a class="btn" href="https://profitmex.vercel.app/fundadores" target="_blank" rel="noopener">Quiero PROFIT para mi negocio</a><a class="btn ghost" href="https://profitmex.vercel.app/demo/transporte" target="_blank" rel="noopener">Probar la app gratis</a></div>
+</div></section>
+
+<footer class="foot"><div class="wrap"><span><b style="color:var(--ink)">PROFIT</b> · Administración fácil para negocios en México</span><a href="../">Volver a la página de traslados</a></div></footer>
+
+<script>
+{
+const $=s=>document.querySelector(s)
+const app=(tag,body)=>`<div class="notch"></div><div class="bar"><span>1:45</span><span>5G</span></div><div class="apph"><span class="pmark">P</span><b>Traslados</b><small>${tag}</small></div><div class="sc">${body}</div>`
+const card=(a,b,c='')=>`<div class="card"><div class="row"><b>${a}</b><span>${b}</span></div>${c?`<div class="mute">${c}</div>`:''}</div>`
+const STEPS=[
+ {t:'Registras el viaje',s:'Origen, destino, cliente y lo que cobras.',m:'El cliente te cotiza por WhatsApp desde tu página. Cuando cierran el trato, anotas el viaje en PROFIT: de dónde sale, a dónde va, en qué unidad y cuánto cobras.',
+  html:()=>app('Viajes',`<h4>Viaje VJ-0042</h4><div class="card"><span class="pill b">Cruce MX ↔ EUA</span><div style="font-weight:800;font-size:17px;margin:8px 0 2px">Denver, CO → Chihuahua, Chih.</div><div class="mute">875 millas · Unidad T-01 · Operador: Beto</div></div>
+  ${card('Cliente','Ana López','4 autos en tráiler')}${card('Cobras','<span class="money">$2,400 USD</span>','Tipo de cambio del viaje: $18.20')}<button class="abtn">Guardar viaje</button>`)},
+ {t:'Anotas los gastos',s:'Diésel, casetas, aduana y comidas.',m:'Cada gasto se apunta en el viaje, en pesos o en dólares, como lo pagaste. Pruébalo: toca los gastos en el celular y mira cómo baja la ganancia.',
+  html:()=>app('Gastos',`<h4>Gastos del viaje</h4><div class="menu" id="mm">${[['Diésel','$520 USD',520],['Casetas','$1,274 MXN',70],['Aduana y cruce','$5,460 MXN',300],['Comidas','$60 USD',60]].map(([n,t,p])=>`<button data-p="${p}">${n}<span>${t}</span></button>`).join('')}</div>
+  <div class="card"><div class="row"><span>Cobras</span><b>$2,400 USD</b></div><div class="row"><span>Gastos</span><b id="gt">$0 USD</b></div></div><div class="card"><div class="mute">Te va quedando, antes del operador</div><div class="big money" id="gq">$2,400 USD</div></div>`),
+  init(){let t=0;$('#mm').onclick=e=>{const b=e.target.closest('button');if(!b||b.disabled)return;b.disabled=true;b.style.background='#dcfce7';t+=+b.dataset.p;$('#gt').textContent='−$'+t+' USD';$('#gq').textContent='$'+(2400-t).toLocaleString('en-US')+' USD'}}},
+ {t:'Le pagas al operador',s:'Por milla, por kilómetro, por viaje o un porcentaje.',m:'Le dices a PROFIT cómo le pagas a cada operador y saca la cuenta solo en cada viaje. Sin pleitos ni calculadora.',
+  html:()=>app('Operadores',`<h4>Operadores</h4>${card('Beto','<span class="pill">25% del flete</span>','Este viaje: $600 USD')}${card('Don Chuy','<span class="pill">Por kilómetro</span>','$2.60 MXN por km')}${card('Mike','<span class="pill">Por milla</span>','$0.62 USD por milla')}`)},
+ {t:'Ves cuánto te quedó',s:'La ganancia de cada viaje, clara.',m:'PROFIT resta gastos y operador, y te dice lo que dejó el viaje, en total y por milla. Así sabes qué rutas convienen y cuáles no.',
+  html:()=>app('Ganancia',`<div class="card" style="text-align:center;padding:20px 12px"><div class="mute">Te quedó del viaje VJ-0042</div><div class="big money" style="font-size:38px">$850 USD</div><div class="mute">$15,470 MXN · $0.97 por milla</div></div>
+  <div class="card"><div class="row"><span>Cobraste</span><b>$2,400</b></div><div class="row"><span>Gastos del viaje</span><b>−$950</b></div><div class="row"><span>Operador</span><b>−$600</b></div><div class="row" style="border-top:1px solid var(--line);padding-top:6px"><b>Ganancia</b><span class="money">$850</span></div></div>`)},
+ {t:'Cobras y sabes quién debe',s:'Los viajes pendientes, a la vista.',m:'Das crédito o cobras al entregar, y PROFIT lleva la cuenta. Si un pago ya se venció, te lo marca. Pruébalo: toca "Ya me pagó".',
+  html:()=>app('Por cobrar',`<h4>Por cobrar</h4><div class="card" id="pc"><div class="row"><b>Ana López</b><b>$2,400 USD</b></div><div class="mute">VJ-0042 · vence hoy</div></div>${card('Luis Gámez','<b>$1,800 USD</b>','VJ-0040 · <span class="pill r">Vencido 5 días</span>')}${card('Autos del Valle','<b>$950 USD</b>','VJ-0041 · <span class="pill g">A tiempo</span>')}<button class="abtn gr" id="cob">Ana ya me pagó</button>`),
+  init(){$('#cob').onclick=()=>{$('#pc').innerHTML='<div class="row"><b>Ana López</b><span class="pill g">Pagado ✓</span></div><div class="mute">$2,400 USD por transferencia</div>';$('#cob').textContent='Pago guardado ✓'}}},
+ {t:'Mandas tu invoice',s:'En dólares, para clientes de Estados Unidos.',m:'Si el cliente te pide invoice, PROFIT la arma con los datos del viaje y tú se la mandas en PDF.',
+  html:()=>app('Invoice',`<div class="card" style="padding:18px 14px"><div class="row"><b style="font-size:18px">INVOICE</b><span class="mute">#1042</span></div><div class="mute" style="margin:8px 0 12px">Bill to: Ana López</div><div class="row"><span>Denver, CO → Chihuahua</span><b>$2,400</b></div><div class="row" style="border-top:1px solid var(--line);padding-top:8px;margin-top:10px"><b>Total USD</b><span class="big">$2,400</span></div></div><button class="abtn">Descargar PDF</button>`)},
+ {t:'Cuidas tus unidades',s:'Seguro, papeles y servicios.',m:'Guardas las fechas de los documentos y el mantenimiento de cada camión. PROFIT te avisa antes de que se venza algo.',
+  html:()=>app('Unidades',`<h4>Unidad T-01</h4>${card('Seguro','<span class="pill r">Vence en 9 días</span>','Aviso activado')}${card('Afinación','<span class="pill y">Faltan 500 km</span>','Último servicio: $8,000 MXN')}${card('Llantas','<span class="pill g">Al día</span>')}${card('Odómetro','<b>612,400 km</b>')}`)},
+ {t:'Ves cómo va el mes',s:'Viajes, gastos y ganancia juntos.',m:'Al final del mes ves cuántos viajes hiciste, cuánto entró, cuánto salió y cuánto te quedó. Todo en una pantalla.',
+  html:()=>app('Diciembre',`<div class="card"><div class="mute">Te quedó este mes</div><div class="big money">$4,750 USD</div><div class="bars">${[45,60,52,74,66,100].map((h,i)=>`<i class="${i===5?'top':''}" style="height:${h}%"></i>`).join('')}</div><div class="mute" style="display:flex;justify-content:space-between"><span>jul</span><span>dic</span></div></div>
+  <div class="card"><div class="row"><span>Viajes</span><b>6</b></div><div class="row"><span>Cobraste</span><b>$13,100</b></div><div class="row"><span>Gastos y operadores</span><b>−$8,350</b></div></div>${card('Mejor ruta','<b>Denver → Chihuahua</b>')}`)}
+]
+let cur=0,timer=null
+$('#steps').innerHTML=STEPS.map((x,i)=>`<button class="step" data-i="${i}"><span class="n">${i+1}</span><span><b>${x.t}</b><span class="t">${x.s}</span><span class="more">${x.m}</span></span></button>`).join('')
+function show(i,scroll){
+ cur=(i+STEPS.length)%STEPS.length
+ document.querySelectorAll('.step').forEach((b,j)=>b.classList.toggle('on',j===cur))
+ $('#screen').innerHTML=STEPS[cur].html()
+ STEPS[cur].init&&STEPS[cur].init()
+ $('#count').textContent=`${cur+1} / ${STEPS.length}`
+ if(scroll){const b=document.querySelectorAll('.step')[cur];const s=$('#steps');if(getComputedStyle(s).gridAutoFlow.includes('column'))s.scrollTo({left:b.offsetLeft-s.offsetLeft,behavior:'smooth'})}
+}
+$('#steps').onclick=e=>{const b=e.target.closest('.step');if(b){stop();show(+b.dataset.i,true)}}
+$('#next').onclick=()=>{stop();show(cur+1,true)}
+$('#prev').onclick=()=>{stop();show(cur-1,true)}
+function stop(){if(timer){clearInterval(timer);timer=null;$('#play').textContent='▶ Automático'}}
+$('#play').onclick=()=>{if(timer)return stop();$('#play').textContent='❚❚ Pausa';timer=setInterval(()=>show(cur+1,true),6000)}
+show(0)
+}
+</script>
+</body>
+</html>

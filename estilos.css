@@ -102,6 +102,8 @@ footer { background: linear-gradient(180deg, #8a1416, #c22e18); padding-block: c
 footer .ancho { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 28px; }
 footer .ancho > div:first-child { flex: 1 1 300px; }
 footer p { margin-top: 14px; }
+.profit { display: inline-flex; align-items: center; gap: 9px; min-height: 44px; margin-top: 6px; font-weight: 700; font-size: 17px; text-underline-offset: 4px; }
+.profit::before { content: ''; width: 9px; height: 9px; border-radius: 50%; background: #5ee08f; }
 
 /* Barra fija en celular */
 .barra-cel { display: none; }
