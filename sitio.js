@@ -16,6 +16,7 @@ todos('[data-numero]', (el) => { el.textContent = NEGOCIO.telefonoVisible; });
 todos('[data-horario]', (el) => { el.textContent = NEGOCIO.horario; });
 todos('[data-tel]', (el) => { el.href = `tel:+${NEGOCIO.telefono}`; });
 todos('[data-wa]', (el) => { el.href = enlaceWa('Hola, quiero cotizar un traslado o un cruce.'); });
+todos('[data-wa-placas]', (el) => { el.href = enlaceWa('Hola, quiero preguntar por el trámite de placas.'); });
 if (NEGOCIO.tiempo) todos('[data-tiempo]', (el) => { el.textContent = NEGOCIO.tiempo; });
 
 const formulario = document.getElementById('formulario');
