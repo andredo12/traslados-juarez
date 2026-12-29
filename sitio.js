@@ -1,6 +1,6 @@
 // ===== DATOS DEL NEGOCIO: esto es lo único que hay que cambiar =====
 const NEGOCIO = {
-  nombre: 'Traslados El Paso–Juárez', // provisional
+  nombre: 'Traslados García',
   telefono: '13033853487',            // con código de país, solo números
   telefonoVisible: '(303) 385-3487',
   horario: '',                        // ej. 'Lunes a sábado, 9 a 6'. Vacío = no se muestra
